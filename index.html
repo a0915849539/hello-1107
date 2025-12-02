@@ -1,0 +1,81 @@
+<<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的第一個互動網頁</title>
+
+    <style>
+        /* 讓所有內容在頁面中置中 */
+        body {
+            font-family: Arial, "Microsoft JhengHei", sans-serif;
+            display: flex;
+            flex-direction: column; /* 讓元素垂直排列 */
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* 佔滿整個瀏覽器視窗高度 */
+            background-color: #f0f2f5; /* 淺灰色背景 */
+            margin: 0;
+        }
+
+        /* 這是要被改變顏色的文字樣式 */
+        #textToChange {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333; /* 初始顏色 (深灰色) */
+            transition: color 0.3s ease; /* 讓顏色變化有 0.3 秒的平滑過渡動畫 */
+        }
+
+        /* 這是按鈕的樣式 */
+        #colorButton {
+            padding: 12px 25px;
+            font-size: 16px;
+            color: white;
+            background-color: #007bff; /* 藍色背景 */
+            border: none;
+            border-radius: 5px; /* 圓角 */
+            cursor: pointer; /* 滑鼠移上去時顯示為「手」形 */
+            margin-top: 20px;
+        }
+
+        /* 按鈕被點擊時的樣式 */
+        #colorButton:hover {
+            background-color: #0056b3; /* 深一點的藍色 */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>一個簡單的互動範例</h1>
+    
+    <p id="textToChange">點擊下面的按鈕來改變我的顏色！</p>
+    
+    <button id="colorButton">點我換顏色</button>
+
+    <script>
+        // 1. 確保 HTML 頁面都載入完成後才執行
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // 2. 透過 ID 找到 HTML 元素
+            const button = document.getElementById('colorButton');
+            const text = document.getElementById('textToChange');
+            
+            // 3. 在按鈕上 "監聽" (listen) "點擊" (click) 事件
+            button.addEventListener('click', function() {
+                
+                // 4. 當按鈕被點擊時，執行這個功能：
+                // 檢查文字的目前顏色
+                if (text.style.color === 'blue') {
+                    // 如果是藍色，就把它改成紅色
+                    text.style.color = 'red';
+                } else {
+                    // 否則 (如果不是藍色，例如一開始的深灰色或紅色)
+                    // 就把它改成藍色
+                    text.style.color = 'blue';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
